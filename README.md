@@ -18,3 +18,9 @@ Minimum deployment target: iOS 16.1 (matching the widget extension minimum found
 
 ## Next reverse-engineering step
 Inspect the original Spotify widget extension's `Info.plist`, entitlements, and runtime contract to determine whether it relies on app groups or other private/shared interfaces. Do not assume the separate companion can reuse Spotify's extension bundle identifier or entitlements.
+
+## IPA (GitHub Actions)
+
+Cada push a `main` compila la app con el widget incluido y publica
+`SpotifyWidgetCompanion.ipa` (sin firmar) en **Releases**. Fírmalo con tu
+herramienta de firma antes de instalarlo en el iPhone.
