@@ -8,16 +8,30 @@ targets:
     platform: iOS
     sources:
       - Sources/App
+    dependencies:
+      - target: SpotifyWidgetWidget
+        embed: true
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.example.SpotifyWidgetCompanion
+        PRODUCT_BUNDLE_IDENTIFIER: com.companion.spotifywidgets
         SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        TARGETED_DEVICE_FAMILY: "1,2"
   SpotifyWidgetWidget:
     type: app-extension
     platform: iOS
     sources:
       - Sources/Widget
+    info:
+      path: Sources/Widget/Info.plist
+      properties:
+        CFBundleDisplayName: Spotify Companion
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.example.SpotifyWidgetCompanion.Widget
+        PRODUCT_BUNDLE_IDENTIFIER: com.companion.spotifywidgets.widget
         SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
