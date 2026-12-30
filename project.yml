@@ -1,0 +1,23 @@
+name: SpotifyWidgetCompanion
+options:
+  deploymentTarget:
+    iOS: "16.1"
+targets:
+  SpotifyWidgetCompanion:
+    type: application
+    platform: iOS
+    sources:
+      - Sources/App
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.SpotifyWidgetCompanion
+        SWIFT_VERSION: "5.0"
+  SpotifyWidgetWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Sources/Widget
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.SpotifyWidgetCompanion.Widget
+        SWIFT_VERSION: "5.0"
