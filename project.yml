@@ -6,11 +6,17 @@ targets:
   SpotifyWidgetCompanion:
     type: application
     platform: iOS
-    sources:
-      - Sources/App
+    sources: [Sources/App]
     dependencies:
       - target: SpotifyWidgetWidget
         embed: true
+    entitlements:
+      path: Sources/App/SpotifyWidgetCompanion.entitlements
+    info:
+      properties:
+        CFBundleDisplayName: Spotify Widget Companion
+        CFBundleURLTypes:
+          - CFBundleURLSchemes: [spotifywidgetcompanion]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.companion.spotifywidgets
@@ -22,8 +28,9 @@ targets:
   SpotifyWidgetWidget:
     type: app-extension
     platform: iOS
-    sources:
-      - Sources/Widget
+    sources: [Sources/Widget]
+    entitlements:
+      path: Sources/Widget/SpotifyWidgetWidget.entitlements
     info:
       path: Sources/Widget/Info.plist
       properties:
