@@ -46,7 +46,13 @@ struct SpotifyWidgetView: View {
 @main struct SpotifyWidget: Widget {
     let kind = "SpotifyWidget"
     var body: some WidgetConfiguration {
-        StaticConfiguration(kind: kind, provider: SpotifyProvider()) { SpotifyWidgetView(entry: $0) }
+        StaticConfiguration(kind: kind, provider: SpotifyProvider()) { entry in
+            if #available(iOS 17.0, *) {
+                SpotifyWidgetView(entry: entry).containerBackground(.fill.tertiary, for: .widget)
+            } else {
+                SpotifyWidgetView(entry: entry).background()
+            }
+        }
             .configurationDisplayName("Spotify Now Playing")
             .description("Muestra la canción actual de la cuenta Spotify conectada.")
             .supportedFamilies([.systemSmall, .systemMedium])

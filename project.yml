@@ -12,7 +12,11 @@ targets:
         embed: true
     entitlements:
       path: Sources/App/SpotifyWidgetCompanion.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.companion.spotifywidgets
     info:
+      path: Sources/App/Info.plist
       properties:
         CFBundleDisplayName: Spotify Widget Companion
         CFBundleURLTypes:
@@ -23,6 +27,7 @@ targets:
         SWIFT_VERSION: "5.0"
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
         TARGETED_DEVICE_FAMILY: "1,2"
   SpotifyWidgetWidget:
@@ -31,6 +36,9 @@ targets:
     sources: [Sources/Widget]
     entitlements:
       path: Sources/Widget/SpotifyWidgetWidget.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.companion.spotifywidgets
     info:
       path: Sources/Widget/Info.plist
       properties:
