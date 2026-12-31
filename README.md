@@ -1,26 +1,22 @@
 # Spotify Widget Companion
 
-Starter Xcode project for an independent iOS app + WidgetKit extension.
+iOS app + WidgetKit widget that displays the currently playing track from the Spotify account connected by the user.
 
-## Important compatibility note
-This project is a UI/prototype scaffold, not a finished Spotify controller. iOS does not provide a general public API for one third-party app/widget to read another app's now-playing metadata or send arbitrary play/pause/skip commands. The supplied Spotify IPA contains a WidgetKit extension (`com.spotify.client.widgetnowplaying`), but a separate app cannot simply host or execute that extension.
+## Important limitation
+iOS does not expose a public API for a third-party app to inspect the global Now Playing session of every other app. This project uses Spotify's Web API endpoint for currently playing and therefore shows playback associated with the Spotify account authorized in the companion app. It is not a universal audio detector and does not inject a widget into a modified Spotify IPA.
 
-The widget currently displays clearly-labelled sample metadata and opens Spotify using its URL scheme when tapped. Live metadata and transport controls require a supported integration exposed by the modified Spotify app (for example, a documented URL scheme, App Intent, shared App Group contract, or companion API).
+The companion refreshes the track when opened or when the user taps **Actualizar canción**. WidgetKit controls background refresh timing, so updates are not guaranteed to be instantaneous while the companion is closed.
 
-## Build
-1. Open `SpotifyWidgetCompanion.xcodeproj` in Xcode on a Mac.
-2. Select the `SpotifyWidgetCompanion` scheme and your iPhone destination.
-3. Set a unique signing team / bundle identifiers if needed.
-4. Build and run. The widget extension is embedded in the app.
-5. Sign the resulting app with your preferred signing workflow. Keep the app and its embedded widget extension signed with the same compatible team/profile.
+## Spotify setup
+1. Create an app in the Spotify Developer Dashboard.
+2. Add this exact Redirect URI: `spotifywidgetcompanion://callback`.
+3. Copy the app's Client ID into the companion app.
+4. Sign in and authorize the requested playback-read scopes.
+5. Add **Spotify Now Playing** to the iPhone Home Screen.
 
-Minimum deployment target: iOS 16.1 (matching the widget extension minimum found in the supplied IPA).
+The App Group entitlement is `group.com.companion.spotifywidgets`. The app and widget extension must be signed with profiles that enable this same App Group for both bundle identifiers. Change identifiers and App Group if required by your signing provider.
 
-## Next reverse-engineering step
-Inspect the original Spotify widget extension's `Info.plist`, entitlements, and runtime contract to determine whether it relies on app groups or other private/shared interfaces. Do not assume the separate companion can reuse Spotify's extension bundle identifier or entitlements.
+## Build an unsigned IPA
+Every push to `main` or manual workflow run builds an unsigned IPA using GitHub Actions. Download it from the workflow run's **Artifacts** section and sign it with KSign or another compatible signer before installing it.
 
-## IPA (GitHub Actions)
-
-Cada push a `main` compila la app con el widget incluido y publica
-`SpotifyWidgetCompanion.ipa` (sin firmar) en **Releases**. Fírmalo con tu
-herramienta de firma antes de instalarlo en el iPhone.
+Minimum deployment target: iOS 16.1.
