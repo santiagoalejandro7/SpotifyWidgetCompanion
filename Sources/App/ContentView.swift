@@ -101,7 +101,10 @@ struct ContentView: View {
             artist = payload.item?.artists.map(\.name).joined(separator: ", ") ?? "Artista desconocido"
             saveTrack(title: title, artist: artist, playing: payload.is_playing)
             status = payload.is_playing ? "Reproduciendo ahora · Widget actualizado" : "Spotify está pausado."
-        } catch { status = "No se pudo actualizar: \(error.localizedDescription)" }
+        } catch {
+            let nsError = error as NSError
+            status = "Error \(nsError.domain) (\(nsError.code)): \(nsError.localizedDescription)"
+        }
     }
 
     @MainActor private func saveTrack(title: String, artist: String, playing: Bool) {
